@@ -36,3 +36,9 @@ def clean_article(text):
         if line:
             lines.append(line)
     return " ".join(lines)
+
+def strip_source(title, source=""):
+    title = str(title).strip()
+    base = lambda x: re.sub(r"\.(com|co\.id|id|net|org)$", "", x.strip().lower())
+    src = base(str(source))
+    
