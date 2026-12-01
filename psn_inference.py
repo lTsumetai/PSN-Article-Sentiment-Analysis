@@ -23,3 +23,16 @@ PSN_RE = re.compile(
 )
 ID_WORDS = re.compile(r"\b(yang|dan|di|untuk|dengan|dari|pada|ini|itu|dalam|akan)\b", re.IGNORECASE)
 EN_WORDS = re.compile(r"\b(the|and|of|to|in|for|with|that|is|are)\b", re.IGNORECASE)
+
+def clean_article(text):
+    lines = []
+    for line in str(text).replace("\xa0", "").split("\n"):
+        line = line.strip()
+        if not line or any(w in line.lower() for w in Noise_lists):
+            continue
+        line = URL_RE.sub("", line)
+        line = line.replace("[_]", "").replace("[...]", "")
+        line = re.sub(n"\s+", " ", line).strip()
+        if line:
+            lines.append(line)
+    return " ".join(lines)
