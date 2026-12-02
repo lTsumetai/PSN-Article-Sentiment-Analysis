@@ -41,4 +41,49 @@ def strip_source(title, source=""):
     title = str(title).strip()
     base = lambda x: re.sub(r"\.(com|co\.id|id|net|org)$", "", x.strip().lower())
     src = base(str(source))
+    while True:
+        m = re.search(r"\s+-\s+([^-]+)$", title)
+        if not m:
+            break
+        suffix = base(m.group(1))
+        if suffix == src or (len(suffix) > 3 and src and (suffix in src or src in suffix)):
+            title = title[:m.start()]. strip()
+        else:
+            break
+    return title
+
+def count_psn_sentences(text):
+    sentences = {s.strip() for s in re.split(r"(?<=[.!?])\s+", text)}
+    return sum(bool(PSN_RE.search(s)) for s in sentences)
+
+def detect_lang(text):
+    sample = text[:3000]
+    return "en" if len(EN_WORDS.findall(sample)) > len(ID_WORDS.findall(sample)) else "id"
+
+
+# prediction object for predicting
+
+class PSNPredictor:
+    def __init__(self, artifacts_dir="model_artifacts", embedder=None):
+        from bertopic import BERTopic
+
+        with open(os.path.join(artifacts_dir, "meta.json"), encoding="utf-8") as f:
+            self.meta = json.load(f)
+
+        self.topic_model = BERTopic.load(os.path.join(artifacts_dir, "bertopic_model"))
+        self.sentiment_model = joblib.load(os.path.join(artifacts_dir, "sentiment_pipeline.joblib"))
+
+        if embedder is None:
+            from sentence_transformers import SentenceTransformer
+            embedder = SentenceTransformer(self.meta["embedding_model"])
+        self.embedder = embedder
+
+        self.topic_labels = {int(k): v for k, v in self.meta["topic_labels"].items()}
+        self.group_of_topic = {int(k): v for k, v in self.meta["group_of_topic"].items()}
+        self.outlier_threshold = self.meta["outlier_threshold"]
+        self.doc_chars = self.meta["doc_chars"]
+        self.min_chars = self.meta["min_chars"]
+        self.min_sentences = self.meta["min_sentences"]
+
     
+
