@@ -1,3 +1,11 @@
 streamlit>=1.50
 pandas
 plotly
+bertopic==0.17.3
+sentence-transformers==5.1.2
+torch==2.8.0
+transformers==4.57.6
+scikit-learn==1.6.1
+numpy==1.26.4
+joblib==1.5.3
+optree==0.13.0
