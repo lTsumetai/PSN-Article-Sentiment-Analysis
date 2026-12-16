@@ -9,3 +9,4 @@ scikit-learn==1.6.1
 numpy==1.26.4
 joblib==1.5.3
 optree==0.13.0
+pyarrow==25.0.1
