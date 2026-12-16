@@ -1,4 +1,4 @@
-model,f1 negative,f1 neutral,f1 positive,Macro F1,accuracy
-TF-IDF + Logistic Regression,0.696,0.784,0.75,0.743,0.761
-TF-IDF + Naive Bayes,0.684,0.78,0.606,0.69,0.722
-TF-IDF + SVM,0.682,0.766,0.647,0.698,0.722
+split,accuracy,precision_macro,recall_macro,macro_f1,f1_negative,f1_neutral,f1_positive,model,adjustment,parameter,max_features,min_df,cv_macro_f1,cv_gap,fits_well
+Validation,0.6296296296296297,0.6084656084656085,0.5396825396825397,0.558578431372549,0.4,0.6875,0.5882352941176471,TF-IDF + SVM,Simpler vocabulary + stronger regularisation (chosen by cross-validation),0.05,150,5,0.6868031161287551,0.07920496909802044,True
+Validation,0.6666666666666666,0.7063492063492064,0.5539682539682539,0.5714285714285714,0.4,0.7428571428571429,0.5714285714285714,TF-IDF + Multinomial Naive Bayes,Simpler vocabulary + stronger regularisation (chosen by cross-validation),1.0,100,5,0.6751283948116543,0.0517238885979997,True
+Validation,0.6666666666666666,0.6287878787878788,0.6698412698412698,0.6434676434676434,0.5714285714285714,0.6923076923076923,0.6666666666666666,TF-IDF + Logistic Regression,Simpler vocabulary + stronger regularisation (chosen by cross-validation),0.03,150,5,0.6433704584927724,0.09082848927049403,True
