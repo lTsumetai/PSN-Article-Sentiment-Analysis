@@ -1,0 +1,41 @@
+{
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "topic_labels": {
+    "-1": "Outlier",
+    "0": "Nusantara Lima launch",
+    "1": "SATRIA project",
+    "2": "Orbit slots and Starlink",
+    "3": "Satellite launch and capacity",
+    "4": "Nusantara Dua launch failure",
+    "5": "Adi Rahman Adiwoso",
+    "6": "Digital technology and connectivity",
+    "7": "CEO profiles and strategic projects",
+    "8": "Nusantara Lima capacity and connectivity",
+    "9": "Rural internet access"
+  },
+  "group_of_topic": {
+    "3": "Nusantara Satu launch",
+    "4": "Nusantara Dua launch failure",
+    "1": "SATRIA project",
+    "0": "Nusantara Lima launch",
+    "8": "Nusantara Lima launch",
+    "5": "Adi Rahman Adiwoso",
+    "7": "Adi Rahman Adiwoso"
+  },
+  "outlier_threshold": 0.7,
+  "doc_chars": 1500,
+  "min_chars": 300,
+  "min_sentences": 3,
+  "sentiment_model": "TF-IDF + SVM",
+  "sentiment_classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "bertopic": "0.17.3",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  }
+}
