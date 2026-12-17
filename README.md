@@ -8,7 +8,13 @@ when **Pasifik Satelit Nusantara (PSN)** makes the news, does the public take no
 
 This project investigates whether news coverage about Pasifik Satelit Nusantara (PSN) influences public interest in its satellite projects. The analysis combines news article scraping, topic modelling, sentiment analysis, and google trends data to explore the relationship between media coverage and publis search interest.
 
+Below are the project dashboard 
+**[PSN News Coverage – Sentiment Predictor](https://psnnewscoverage.streamlit.app)**
+
+## Project Objectives
+
 The project aims to understand:
+
 - What topics are discussed in news coverage about PSN ?
 - How positive or negative is the news coverage ?
 - When and Where does public interest increase ?
@@ -17,14 +23,21 @@ The project aims to understand:
 ## Key Findings
 
 1. articles / news scrap distribution using beautifulsoup was mostly informative. 53% neutral, 37% positive, 10% negative
+
+| Sentiment | Articles | Percentage |
+|---|---:|---:|
+| Neutral | 140 | 56.2% |
+| Positive | 84 | 33.7% |
+| Negative | 25 | 10.0% |
+
 2. the public searches for PSN satellites only around big events. each satellite keyword has exactly one big rise in searches and it sits in the month of a launch of a failure
 
-   | Event | Search peak | Articles in that month | Average drivers in that month |
-   |---|---|---|---|
-   | Nusantara Satu launch | Feb 2019 | 7 | +0.24 |
-   | Nusantara Dua launch failure | Apr 2020 | 16 | -0.70 |
-   | SATRIA | Jun 2023 | 10 | +0.23 |
-   | Nusantara Lima launch | Sep 2025 | 39 | +0.48 |
+| Event | Search Peak | Articles in Peak Month |
+|---|---|---:|
+| Nusantara Satu launch | February 2019 | 7 |
+| Nusantara Dua launch failure | April 2020 | 16 |
+| SATRIA project | June 2023 | 10 |
+| Nusantara Lima launch | September 2025 | 39 |
 
 3. The even months has more articles than a normal month. this means searches spikes when there is a burst of coverage, for example satellite launch
 4. The even drives attention. launches were neutral to positive, and the nusantara dua failure was strongly negative.
@@ -47,11 +60,45 @@ Average sentiment goes from negative to positive. topics with fewer than 10 arti
 | Rural internet access | 12 | 0.61 |
 
 
-## Pipeline
+## Project Workflow
 
-```
-Scraping → Cleaning → Topic Modelling → Topic Grouping → Google Trends Analysis
-→ Sentiment Analysis → Insights & Findings
+```text
+Google News RSS / Web Scraping
+            |
+            v
+       Data Cleaning
+            |
+            v
+   Exploratory Data Analysis
+            |
+            v
+       Text Processing
+            |
+            v
+     BERTopic Modelling
+            |
+            v
+       Topic Grouping
+            |
+            +--------------------+
+            |                    |
+            v                    v
+     Google Trends         Sentiment Analysis
+       Analysis                  |
+            |                    |
+            v                    v
+   Regional Search       Model Evaluation
+       Analysis                  |
+            |                    v
+            |             Sentiment Prediction
+            |                    |
+            +---------+----------+
+                      |
+                      v
+               Insights & Findings
+                      |
+                      v
+             Streamlit Application
 ```
 
 ## Approach
@@ -94,7 +141,7 @@ Its performance on other text domains, such as customer reviews or voice-call tr
 
 ## Limitations
 
-- The dataset used (after cleaning) was only 254 articles, being several topics only has 12 to 21 articles, and the negative sentiment only has just 24 hand labels
+- The dataset used (after cleaning) was only 254 articles, being several topics only has 12 to 21 articles, and the negative sentiment only has just 24 hand labels which leads to class imbalance
 - Only 180 articles were manually labelled for sentiment training and evaluation
 - Negative sentiment has fewer labelled samples, with only 24 articles. which may affect classification performance, making it harder to detect negative sentiment.
 - The model performs differently across languages, with lower performance on English articles.
@@ -104,17 +151,48 @@ Its performance on other text domains, such as customer reviews or voice-call tr
 
 ## Repository Structure
 
-```
-├── Topic_Modelling_Sentiment_Analysis.ipynb   
-├── psn_news_scraped.csv                      
-├── psn_article_cleaned.csv                   
-├── psn_to_label.csv                          
-├── GoogleTrends/                             
-│   ├── satelit_*.csv                         
-│   └── trends_*.csv                          
-├── GoogleTrendsRegion/                      
+
+```text
+PSN-Article-Sentiment-Analysis/
+│
+├── .devcontainer/
+│
+├── Archive/
+│
 ├── GeoJSON/
-│   └── indonesia_provinces.geojson           
+│
+├── GoogleTrends/
+│
+├── GoogleTrendsRegion/
+│
+├── Streamlit/
+│
+├── dashboard_data/
+│
+├── model_artifacts/
+│   ├── bertopic_model/
+│   ├── sentiment_pipeline.joblib
+│   └── meta.json
+│ 
+├── test_data/
+│
+├── Bs4_Scrap.ipynb
+├── Data_Checking.ipynb
+├── Topic_Modelling_Sentiment_Analysis.ipynb
+├── test_inference.ipynb
+│
+├── app.py
+├── common.py
+├── psn_inference.py
+│
+├── psn_article_cleaned.csv
+├── psn_news_scraped.csv
+├── psn_news_scraped.json
+├── psn_to_label.csv
+│
+├── requirements.txt
+├── runtime.txt
+│
 └── README.md
 ```
 
@@ -139,8 +217,18 @@ Its performance on other text domains, such as customer reviews or voice-call tr
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/seaborn/seaborn-original.svg" alt="seaborn" width="24" height="24"/> | seaborn | Charts |
 
 ## Future Improvements
-this project can be further improved by the following:
+and ofcourse this project is not perfect, it can be improved by the following :
+
 - Label more articles by hand, especially negative ones.
 - Comparing PSN's Search interest with a competitor such as starlink. 
-- export region data with  a wider date range or broader search terms, not based on topics. so it will get more provinces for nusantara dua, nusantara lima, and PSN's CEO.
+- export region data with a wider date range or broader search terms, not based on topics. so it will get more provinces for nusantara dua, nusantara lima, and PSN's CEO.
 - Evaluate the sentiment model on other text domains, such as customer reviews. to investigate its reusability and potential need for retraining
+
+## Conclusion
+
+This project explores on what PSN is known about in the media, hence it explores the relationship between news coverage, news sentiment, and public search interes
+
+based on the findings, PSN-related news coverage is mostly neutral to positive. where it tends to be negative when there is a satelite launch failure happens.
+
+However, according to Google trends data, we discovered that both successful launches or unsuccessful events can attract public attention. the sentiment of the news coverage does not necessarily determine whether people search for information about PSN.
+
